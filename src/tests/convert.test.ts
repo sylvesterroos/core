@@ -1223,6 +1223,13 @@ describe("renamed elements", () => {
     assert.match(revert, /[ (]img:not\(\[width\], \[height\]\)[,)]/);
     assert.doesNotMatch(revert, /[ (]img[,)]/);
   });
+  test("the content reset keeps Quartz's code line-number counter scoped to each code block", () => {
+    const { main } = composeStylesheet({ app: "", theme: "" });
+    assert.match(
+      main,
+      /:where\(\.markdown-preview-view\) :where\(pre > code\) \{\n {2}counter-reset: line;\n\}/,
+    );
+  });
   test("code blocks' copy button is Quartz's clipboard button, same specificity", () => {
     assert.equal(
       conv(
